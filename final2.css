@@ -1,0 +1,151 @@
+/* ============================================================================
+ * final2.css — Top pill-nav shell + market hero + card grid (Final2 reference)
+ * Loaded after styles.css; uses the same design tokens.
+ * ========================================================================== */
+.topnav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; padding: 0 20px; border-bottom: 1px solid var(--line); background: rgba(11, 17, 32, 0.82); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 30; }
+[data-theme="light"] .topnav { background: rgba(250, 248, 241, 0.85); }
+.tn-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.brand-mark { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: #fff; background: linear-gradient(150deg, var(--gold), var(--gold-2)); box-shadow: 0 6px 16px var(--gold-soft); flex-shrink: 0; }
+.brand-mark svg { width: 19px; height: 19px; fill: currentColor; }
+.pillnav { display: flex; align-items: center; gap: 3px; }
+.pill { font-size: 13px; font-weight: 500; color: var(--text-mute); background: transparent; border: none; border-radius: 9px; padding: 8px 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: color var(--dur) var(--ease), background var(--dur) var(--ease); white-space: nowrap; }
+.pill:hover { color: var(--text); background: var(--surface); }
+.pill.is-active { color: var(--text); background: var(--surface-2); box-shadow: var(--elev-1), var(--ring-top); }
+.pill-pro { font-size: 7px; font-weight: 700; color: var(--gold); background: var(--gold-soft); border-radius: 3px; padding: 1px 3px; letter-spacing: 0.04em; }
+.pill-more { position: relative; }
+.more-btn .chev { width: 13px; height: 13px; fill: currentColor; opacity: 0.7; }
+.more-menu { position: absolute; top: 44px; left: 0; min-width: 174px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--elev-3); padding: 6px; z-index: 40; display: flex; flex-direction: column; gap: 2px; }
+.more-item { text-align: left; font-size: 13px; color: var(--text-dim); background: none; border: none; border-radius: 7px; padding: 9px 11px; cursor: pointer; display: flex; align-items: center; gap: 7px; }
+.more-item:hover { background: var(--surface-2); color: var(--text); }
+.more-item.is-active { color: var(--gold); }
+.nav-badge { min-width: 16px; height: 16px; padding: 0 4px; display: none; place-items: center; background: var(--down); color: #fff; font-size: 9px; font-weight: 700; border-radius: 99px; font-family: var(--mono); }
+.tn-center { display: flex; align-items: center; gap: 16px; font-size: 12px; white-space: nowrap; }
+.mkt-status { display: inline-flex; align-items: center; gap: 7px; color: var(--up); font-weight: 600; }
+.mkt-status.closed { color: var(--text-mute); }
+.mkt-status.closed .dot { background: var(--text-faint); box-shadow: none; animation: none; }
+.mkt-clocks { display: flex; align-items: center; gap: 12px; color: var(--text-mute); font-family: var(--mono); font-size: 11.5px; }
+.mkt-clocks b { color: var(--text-faint); font-weight: 600; margin-right: 2px; }
+.tn-right { display: flex; align-items: center; gap: 9px; }
+.tn-search { display: flex; align-items: center; gap: 7px; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 0 10px; height: 34px; }
+.tn-search svg { width: 15px; height: 15px; fill: var(--text-mute); }
+.tn-search input { border: none; background: none; color: var(--text); font-family: var(--sans); font-size: 12.5px; width: 150px; outline: none; }
+.icon-btn { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--text-dim); cursor: pointer; display: grid; place-items: center; transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.icon-btn:hover { color: var(--text); border-color: var(--text-faint); }
+.icon-btn svg { width: 17px; height: 17px; fill: currentColor; }
+.icon-btn .spark { color: var(--purple); font-size: 15px; }
+.market-strip { padding: 9px 20px; border-bottom: 1px solid var(--line); background: var(--bg-2); }
+.market-strip #ticker-tape { font-size: 12px; }
+
+/* ----- Overview hero ----- */
+#overview-page { max-width: 1500px; }
+.hero2 { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 26px; align-items: center; padding: 20px 26px; background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); box-shadow: var(--elev-1), var(--ring-top); margin-bottom: 14px; }
+.h2-label { font-size: 12px; color: var(--text-mute); }
+.h2-big { font-size: clamp(26px, 1.6vw + 18px, 38px); font-weight: 600; letter-spacing: -0.02em; margin-top: 5px; line-height: 1.05; }
+.h2-pct { font-size: 0.55em; font-weight: 500; }
+.h2-grow { border-left: 1px solid var(--line-soft); border-right: 1px solid var(--line-soft); padding: 0 26px; }
+.h2-line { display: flex; justify-content: space-between; align-items: baseline; }
+.h2-idle { font-size: 12px; color: var(--text-mute); font-family: var(--mono); }
+.deploy-bar { height: 12px; border-radius: 99px; background: var(--surface-3); overflow: hidden; margin-top: 10px; }
+.deploy-bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--gold-2), var(--gold)); box-shadow: 0 0 14px var(--gold-soft); }
+.h2-sub { font-size: 11.5px; color: var(--text-mute); margin-top: 9px; }
+.h2-right { text-align: right; }
+
+/* ----- Card grid ----- */
+.grid2 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+.card2 { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--elev-1), var(--ring-top); min-width: 0; }
+.span-perf { grid-column: span 5; } .span-risk { grid-column: span 4; } .span-top { grid-column: span 3; }
+.span-live { grid-column: span 5; } .span-mi { grid-column: span 4; } .span-cal { grid-column: span 3; }
+.c2-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+.c2-head h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.c2-label { font-size: 12px; color: var(--text-mute); }
+.span-perf .pf-chart { height: 236px; margin: 0; }
+
+.risk-row { display: flex; align-items: baseline; justify-content: space-between; }
+.risk-v { font-family: var(--mono); font-size: 22px; font-weight: 600; }
+.risk-v small { font-size: 12px; color: var(--text-mute); font-weight: 400; }
+.risk-bar { height: 8px; border-radius: 99px; margin: 9px 0 16px; background: var(--surface-3); overflow: hidden; }
+.risk-bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--up), var(--amber) 65%, var(--down)); }
+.risk-split { display: grid; grid-template-columns: 1fr 116px; gap: 16px; }
+.rk-h { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+.rk-var { font-size: 11px; color: var(--text-dim); }
+.seg-bar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; gap: 2px; }
+.seg-bar > i { height: 100%; border-radius: 2px; }
+.rk-legend { list-style: none; margin: 11px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.rk-legend li { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--text-dim); }
+.rk-legend .lg-v { margin-left: auto; font-weight: 600; }
+.rk-donut { display: flex; flex-direction: column; }
+.donut-wrap { position: relative; display: grid; place-items: center; margin-top: 6px; flex: 1; }
+.donut2 { position: relative; width: 98px; height: 98px; border-radius: 50%; }
+.donut2-hole { position: absolute; inset: 15px; border-radius: 50%; background: var(--surface); }
+.donut-mid { position: absolute; font-family: var(--mono); font-weight: 600; font-size: 15px; }
+
+.strat-list { display: flex; flex-direction: column; }
+.strat { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
+.strat:last-child { border-bottom: none; }
+.strat-name { font-weight: 600; font-size: 13px; }
+.strat-sub { font-size: 11px; color: var(--text-mute); margin-top: 2px; }
+.strat-r { display: flex; align-items: center; gap: 9px; }
+.strat-val { font-family: var(--mono); font-size: 12.5px; font-weight: 600; }
+.view-more { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--gold); cursor: pointer; font-weight: 500; }
+
+.snap { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.snap th { text-align: right; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-mute); font-weight: 600; padding: 0 0 10px; border-bottom: 1px solid var(--line); }
+.snap th:first-child { text-align: left; }
+.snap td { text-align: right; padding: 10px 0; border-bottom: 1px solid var(--line-soft); font-family: var(--mono); }
+.snap td:first-child { text-align: left; font-family: var(--sans); }
+.snap tbody tr { cursor: pointer; transition: background var(--dur) var(--ease); }
+.snap tbody tr:hover td { background: var(--surface-2); }
+.snap-sym { display: flex; align-items: center; gap: 9px; font-weight: 600; }
+.coin { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+.snap-st { font-size: 10.5px; color: var(--text-mute); border: 1px solid var(--line); border-radius: 99px; padding: 2px 9px; }
+
+.mi-list { display: flex; flex-direction: column; }
+.mi-item { padding: 11px 0; border-bottom: 1px solid var(--line-soft); cursor: pointer; }
+.mi-item:last-child { border-bottom: none; }
+.mi-item:hover .mi-t { color: var(--gold); }
+.mi-t { font-size: 13px; line-height: 1.42; color: var(--text); transition: color var(--dur) var(--ease); }
+.mi-meta { display: flex; align-items: center; gap: 9px; margin-top: 7px; }
+.mi-badge { font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.03em; }
+.mi-badge.positive { color: var(--up); background: var(--up-soft); }
+.mi-badge.negative { color: var(--down); background: var(--down-soft); }
+.mi-badge.neutral { color: var(--blue); background: rgba(91, 157, 249, 0.13); }
+.mi-ago { font-size: 11px; color: var(--text-mute); }
+
+.ec-list { display: flex; flex-direction: column; gap: 11px; }
+.ec-item { display: flex; gap: 12px; align-items: flex-start; }
+.ec-date { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--text-dim); min-width: 46px; }
+.ec-top { display: flex; align-items: center; gap: 8px; }
+.ec-sym { font-weight: 600; font-size: 12.5px; }
+.ec-imp { font-size: 9.5px; font-weight: 700; padding: 1px 7px; border-radius: 99px; text-transform: uppercase; }
+.ec-imp.high { color: var(--down); background: var(--down-soft); }
+.ec-imp.medium { color: var(--amber); background: var(--amber-soft); }
+.ec-imp.low { color: var(--text-mute); background: var(--surface-3); }
+.ec-detail { font-size: 11.5px; color: var(--text-mute); margin-top: 3px; }
+
+@media (max-width: 1200px) { .tn-center { display: none; } .pillnav { overflow-x: auto; } }
+@media (max-width: 1080px) {
+  .hero2 { grid-template-columns: 1fr; gap: 16px; }
+  .h2-grow { border: none; padding: 0; }
+  .h2-right { text-align: left; }
+  .span-perf, .span-risk, .span-top, .span-live, .span-mi, .span-cal { grid-column: span 12; }
+  .tn-search input { width: 90px; }
+}
+
+/* Focus states for the new nav + controls (keyboard accessibility) */
+.pill:focus-visible, .more-item:focus-visible, .more-btn:focus-visible,
+.icon-btn:focus-visible, .theme-toggle:focus-visible, .upgrade-btn:focus-visible,
+.avatar:focus-visible, .pf-range:focus-visible, .fbtn:focus-visible,
+.tb-btn:focus-visible, .plan-cta:focus-visible, .view-more:focus-visible,
+.snap tbody tr:focus-visible, .mi-item:focus-visible, .tn-search input:focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px;
+}
+.snap tbody tr:focus-visible td { background: var(--surface-2); }
+
+/* Bring the Overview cards into the staggered view-entrance animation */
+.view:not(.hidden) .hero2,
+.view:not(.hidden) .card2 { animation: cardIn 0.5s var(--ease) both; }
+.view:not(.hidden) .card2:nth-child(3) { animation-delay: 0.06s; }
+.view:not(.hidden) .card2:nth-child(4) { animation-delay: 0.10s; }
+.view:not(.hidden) .card2:nth-child(5) { animation-delay: 0.14s; }
+.view:not(.hidden) .card2:nth-child(6) { animation-delay: 0.18s; }
+.view:not(.hidden) .card2:nth-child(7) { animation-delay: 0.22s; }

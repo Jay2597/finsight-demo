@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FinSight — Sign in</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Fira+Code:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="login.css" />
+  </head>
+  <body>
+    <div class="auth">
+      <!-- ===== Left: brand / value ===================================== -->
+      <aside class="hero">
+        <canvas id="login-fx" aria-hidden="true"></canvas>
+        <div class="hero-glow"></div>
+        <div class="hero-top">
+          <span class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 16.5l5.5-5.5 4 3.2L21 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="6" r="2.4" fill="currentColor"/></svg></span>
+          <span class="logo-name">FINSIGHT</span>
+        </div>
+        <div class="hero-body">
+          <h1>Your whole portfolio,<br /><span class="grad">finally in focus.</span></h1>
+          <p class="lede">
+            Connect every Indian broker and mutual-fund account into one
+            intelligent terminal. Live charts, AI-graded fundamentals &amp;
+            technicals, news-to-holding impact, and tax-smart insights — in one
+            place.
+          </p>
+          <ul class="hero-feats">
+            <li><i></i> Unified holdings across Zerodha, Upstox, Angel One, Dhan &amp; MF</li>
+            <li><i></i> AI analysis &amp; composite signals on every position</li>
+            <li><i></i> News-impact mapping and tax loss-harvesting</li>
+          </ul>
+        </div>
+        <div class="hero-foot">
+          <div class="stat"><b>₹0</b><span>to start</span></div>
+          <div class="stat"><b>4+</b><span>brokers</span></div>
+          <div class="stat"><b>2&nbsp;min</b><span>to connect</span></div>
+        </div>
+      </aside>
+
+      <!-- ===== Right: sign-in card ===================================== -->
+      <main class="panel">
+        <div class="card">
+          <div class="card-head">
+            <h2>Sign in</h2>
+            <p>Connect a broker or use the live demo — no data leaves this device in the prototype.</p>
+          </div>
+
+          <div class="brokers" id="brokers">
+            <button class="broker" data-broker="Zerodha"><span class="bk" style="--c:#387ed1">Z</span> Zerodha</button>
+            <button class="broker" data-broker="Upstox"><span class="bk" style="--c:#5a31f4">U</span> Upstox</button>
+            <button class="broker" data-broker="Angel One"><span class="bk" style="--c:#e8590c">A</span> Angel One</button>
+            <button class="broker" data-broker="Dhan"><span class="bk" style="--c:#00b386">D</span> Dhan</button>
+          </div>
+
+          <div class="divider"><span>or sign in with email</span></div>
+
+          <form id="login-form" novalidate>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" id="email" placeholder="you@example.com" autocomplete="email" value="demo@finsight.app" />
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <div class="pw">
+                <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" value="demo1234" />
+                <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Show password">show</button>
+              </div>
+            </label>
+            <div class="row-between">
+              <label class="remember"><input type="checkbox" checked /> Remember me</label>
+              <a href="#" class="link">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn-primary">Enter live demo →</button>
+          </form>
+
+          <p class="finehint" id="status"></p>
+          <p class="disclaimer">
+            Prototype with dummy data. FinSight provides information &amp;
+            analytics only — not investment advice. Not SEBI-registered.
+          </p>
+        </div>
+        <p class="signup">New here? <a href="#" class="link" id="signup">Create a free account</a></p>
+      </main>
+    </div>
+    <script src="login.js"></script>
+  </body>
+</html>
